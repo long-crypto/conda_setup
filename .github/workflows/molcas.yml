@@ -43,7 +43,7 @@ jobs:
               git clone https://gitlab.com/Molcas/OpenMolcas.git
               cd OpenMolcas
               mkdir build && cd build
-              cmake -D LINALG=MKL CMAKE_INSTALL_PREFIX=../ ..
+              cmake -D LINALG=MKL MKLROOT=$CONDA_PREFIX/lib CMAKE_PREFIX_PATH=$CONDA_PREFIX ..
 
               conda-pack -n molcas-py313 -o /workspace/molcas-py313.tar.gz
               chmod 644 /workspace/molcas-py313.tar.gz
