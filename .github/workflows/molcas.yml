@@ -38,7 +38,7 @@ jobs:
               conda create -y -n molcas-py313 python=3.13 -c conda-forge
               conda activate molcas-py313
 
-              conda install -y openmpi cxx-compiler cmake make conda-pack mkl pyparsing hdf5 -c conda-forge
+              conda install -y openmpi cxx-compiler cmake make conda-pack mkl mkl-devel mkl-include pyparsing hdf5 -c conda-forge
               cd /opt/conda/envs/molcas-py313
               git clone https://gitlab.com/Molcas/OpenMolcas.git
               cd OpenMolcas
