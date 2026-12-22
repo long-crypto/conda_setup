@@ -60,10 +60,7 @@ jobs:
               ls "$MKLROOT/lib/intel64/libmkl_core.so"
               ls "$MKLROOT/lib/intel64/libmkl_sequential.so"
               ls "$MKLROOT/lib/intel64/libmkl_gf_ilp64.so"
-              printf 'void boost_system_header_only_stub(void) {}\n' | \
-                "$CONDA_PREFIX/bin/cc" -x c -shared -fPIC \
-                -Wl,-soname,libboost_system.so \
-                 -o "$CONDA_PREFIX/lib/libboost_system.so" -
+              printf '.text\n' | "$CONDA_PREFIX/bin/cc" -x assembler -shared -fPIC -Wa,--noexecstack -Wl,-soname,libboost_system.so -o "$CONDA_PREFIX/lib/libboost_system.so" -
               ls -l "$CONDA_PREFIX/lib/libboost_system.so"
               
               cmake -D LINALG=MKL -D MKLROOT=$MKLROOT -D CMAKE_PREFIX_PATH=$CONDA_PREFIX -DHDF5=ON -DMPI=ON -DGA=ON -DGA_BUILD=ON -DDMRG=ON -DNEVPT2=ON -DOPENMP=ON -DBOOST_ROOT=$CONDA_PREFIX -DBoost_ROOT=$CONDA_PREFIX  ..
