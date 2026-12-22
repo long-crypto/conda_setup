@@ -1,4 +1,4 @@
-name: centos7-conda
+name: mokit
 
 on:
   workflow_dispatch:
