@@ -61,7 +61,7 @@ jobs:
               ls "$MKLROOT/lib/intel64/libmkl_sequential.so"
               ls "$MKLROOT/lib/intel64/libmkl_gf_ilp64.so"
               
-              cmake -D LINALG=MKL -D MKLROOT=$MKLROOT -D CMAKE_PREFIX_PATH=$CONDA_PREFIX -DHDF5=ON -DMPI=ON -DOPENMP=OFF ..
+              cmake -D LINALG=MKL -D MKLROOT=$MKLROOT -D CMAKE_PREFIX_PATH=$CONDA_PREFIX -DHDF5=ON -DMPI=ON -DGA=ON -DGA_BUILD=ON -DOPENMP=OFF ..
 
               conda-pack -n molcas-py313 -o /workspace/molcas-py313.tar.gz
               chmod 644 /workspace/molcas-py313.tar.gz
