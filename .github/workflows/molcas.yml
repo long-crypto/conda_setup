@@ -1,0 +1,58 @@
+name: molcas
+
+on:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Build packed env in CentOS 7 container
+        shell: bash
+        run: |
+          docker run --rm \
+            -v "$GITHUB_WORKSPACE:/workspace" \
+            -w /workspace \
+            centos:7 \
+            bash -lc '
+              set -euo pipefail
+
+              sed -i "s|^mirrorlist=|#mirrorlist=|g" /etc/yum.repos.d/CentOS-*.repo
+              sed -i "s|#baseurl=http://mirror.centos.org|baseurl=http://vault.centos.org|g" /etc/yum.repos.d/CentOS-*.repo
+              yum clean all
+              yum makecache
+
+              yum install -y wget bzip2 tar which git ca-certificates
+              update-ca-trust
+
+              wget -O /tmp/miniforge.sh https://github.com/conda-forge/miniforge/releases/latest/download/Miniforge3-Linux-x86_64.sh
+              bash /tmp/miniforge.sh -b -p /opt/conda
+
+              source /opt/conda/etc/profile.d/conda.sh
+              conda config --set always_yes yes --set changeps1 no
+              conda update -n base -c conda-forge conda
+
+              conda create -y -n molcas-py313 python=3.13 -c conda-forge
+              conda activate molcas-py313
+
+              conda install -y openmpi cxx-compiler cmake make conda-pack mkl pyparsing hdf5 -c conda-forge
+              cd /opt/conda/envs/molcas-py313
+              git clone https://gitlab.com/Molcas/OpenMolcas.git
+              cd OpenMolcas
+              mkdir build && cd build
+              cmake -D LINALG=MKL CMAKE_INSTALL_PREFIX=../ ..
+
+              conda-pack -n molcas-py313 -o /workspace/molcas-py313.tar.gz
+              chmod 644 /workspace/molcas-py313.tar.gz
+              ls -lh /workspace/molcas-py313.tar.gz
+            '
+
+      - name: Upload packed environment
+        uses: actions/upload-artifact@v4
+        with:
+          name: molcas-py313
+          path: ${{ github.workspace }}/molcas-py313.tar.gz
+          if-no-files-found: error
