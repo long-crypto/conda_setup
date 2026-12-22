@@ -43,7 +43,25 @@ jobs:
               git clone https://gitlab.com/Molcas/OpenMolcas.git
               cd OpenMolcas
               mkdir build && cd build
-              cmake -D LINALG=MKL -D MKLROOT=$CONDA_PREFIX/lib -D CMAKE_PREFIX_PATH=$CONDA_PREFIX ..
+              echo "$CONDA_PREFIX"
+              find "$CONDA_PREFIX" -maxdepth 4 \
+                \( -name 'mkl.h' \
+                  -o -name 'libmkl_core.so*' \
+                  -o -name 'libmkl_sequential.so*' \
+                  -o -name 'libmkl_*ilp64.so*' \
+                  -o -name 'libmkl_*thread.so*' \) \
+                    | sort
+              mkl_compat="$CONDA_PREFIX/mkl_compat"
+              mkdir -p "$mkl_compat/lib"
+              export MKLROOT="$mkl_compat"
+              export LD_LIBRARY_PATH="$CONDA_PREFIX/lib${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}"
+              ln -sfn "$CONDA_PREFIX/include" "$mkl_compat/include"
+              ln -sfn "$CONDA_PREFIX/lib" "$mkl_compat/lib/intel64"
+              ls "$MKLROOT/lib/intel64/libmkl_core.so"
+              ls "$MKLROOT/lib/intel64/libmkl_sequential.so"
+              ls "$MKLROOT/lib/intel64/libmkl_gf_ilp64.so"
+              
+              cmake -D LINALG=MKL -D MKLROOT=$MKLROOT -D CMAKE_PREFIX_PATH=$CONDA_PREFIX -DHDF5=ON -DMPI=ON -DOPENMP=OFF ..
 
               conda-pack -n molcas-py313 -o /workspace/molcas-py313.tar.gz
               chmod 644 /workspace/molcas-py313.tar.gz
