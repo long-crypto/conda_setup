@@ -65,6 +65,9 @@ jobs:
               
               cmake -D LINALG=MKL -D MKLROOT=$MKLROOT -D CMAKE_PREFIX_PATH=$CONDA_PREFIX -DHDF5=ON -DMPI=ON -DGA=ON -DGA_BUILD=ON -DDMRG=ON -DNEVPT2=ON -DOPENMP=ON -DBOOST_ROOT=$CONDA_PREFIX -DBoost_ROOT=$CONDA_PREFIX  ..
 
+              make -j
+              make install
+          
               conda-pack -n molcas-py313 -o /workspace/molcas-py313.tar.gz
               chmod 644 /workspace/molcas-py313.tar.gz
               ls -lh /workspace/molcas-py313.tar.gz
