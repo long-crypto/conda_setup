@@ -38,7 +38,7 @@ jobs:
               conda create -y -n molcas-py313 python=3.13 -c conda-forge
               conda activate molcas-py313
 
-              conda install -y openmpi c-compiler cxx-compiler fortran-compiler cmake make conda-pack mkl mkl-devel mkl-include pyparsing hdf5 -c conda-forge
+              conda install -y libboost-devel gsl openmpi c-compiler cxx-compiler fortran-compiler cmake make conda-pack mkl mkl-devel mkl-include pyparsing hdf5 -c conda-forge
               cd /opt/conda/envs/molcas-py313
               git clone https://gitlab.com/Molcas/OpenMolcas.git
               cd OpenMolcas
@@ -61,7 +61,7 @@ jobs:
               ls "$MKLROOT/lib/intel64/libmkl_sequential.so"
               ls "$MKLROOT/lib/intel64/libmkl_gf_ilp64.so"
               
-              cmake -D LINALG=MKL -D MKLROOT=$MKLROOT -D CMAKE_PREFIX_PATH=$CONDA_PREFIX -DHDF5=ON -DMPI=ON -DGA=ON -DGA_BUILD=ON -DOPENMP=OFF ..
+              cmake -D LINALG=MKL -D MKLROOT=$MKLROOT -D CMAKE_PREFIX_PATH=$CONDA_PREFIX -DHDF5=ON -DMPI=ON -DGA=ON -DGA_BUILD=ON -DDMRG=ON -DNEVPT2=ON -DOPENMP=ON -DBOOST_ROOT=$CONDA_PREFIX  ..
 
               conda-pack -n molcas-py313 -o /workspace/molcas-py313.tar.gz
               chmod 644 /workspace/molcas-py313.tar.gz
