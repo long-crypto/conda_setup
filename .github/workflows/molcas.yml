@@ -61,7 +61,7 @@ jobs:
               ls "$MKLROOT/lib/intel64/libmkl_sequential.so"
               ls "$MKLROOT/lib/intel64/libmkl_gf_ilp64.so"
               printf 'void boost_system_header_only_stub(void) {}\n' | \
-              "$CONDA_PREFIX/bin/cc" -x c -shared -fPIC \
+                "$CONDA_PREFIX/bin/cc" -x c -shared -fPIC \
                 -Wl,-soname,libboost_system.so \
                  -o "$CONDA_PREFIX/lib/libboost_system.so" -
               ls -l "$CONDA_PREFIX/lib/libboost_system.so"
