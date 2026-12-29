@@ -47,7 +47,7 @@ jobs:
               echo '.text' | "$CONDA_PREFIX/bin/cc" -x assembler -shared -fPIC -Wa,--noexecstack -Wl,-soname,libboost_system.so -o "$CONDA_PREFIX/lib/libboost_system.so" -
               export CMAKE_POLICY_VERSION_MINIMUM=3.5
               
-              cmake -DLINALG=MKL -DMKLROOT=$CONDA_PREFIX -DCMAKE_INSTALL_PREFIX=/home/wyx/miniforge3/envs/molcas-py313/OpenMolcas -DHDF5=ON -DMPI=ON -DDMRG=ON -DNEVPT2=ON -DOPENMP=ON -DBOOST_ROOT=$CONDA_PREFIX -DBoost_ROOT=$CONDA_PREFIX  ..
+              cmake -DLINALG=MKL -DMKLROOT=$CONDA_PREFIX -DCMAKE_INSTALL_PREFIX=/home/wyx/miniforge3/envs/molcas-py313/OpenMolcas -DHDF5=ON -DGA=ON -DMPI=ON -DDMRG=ON -DNEVPT2=ON -DOPENMP=ON -DBOOST_ROOT=$CONDA_PREFIX -DBoost_ROOT=$CONDA_PREFIX  ..
           
               make -j
               make install
